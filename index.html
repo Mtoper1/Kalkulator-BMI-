@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        /* Pełny Kalkulator Wskaźnika Masy Ciała (BMI) -- interaktwny kalkulator  BMI
+        Kargol Wiktor kl.4TF
+        */
+       let wzrostCm = prompt("Podaj swój wzrost w centymetrach (np. 175):");
+
+// typ danych
+console.log("Typ przed konwersją:", typeof wzrostCm);
+
+let masaKg = prompt("Podaj swoją masę ciała w kilogramach (np. 70):");
+
+
+const rokObliczen = 2025;
+
+// Konwersja danych 
+
+wzrostCm = Number(wzrostCm);
+masaKg = Number(masaKg);
+
+
+let wzrostM = wzrostCm / 100;
+
+// Funkcja licząca BMI
+const obliczBMI = (masa, wzrost) => {
+    return masa / Math.pow(wzrost, 2);
+};
+
+// debugger przed funkcją
+debugger;
+
+// Wywołanie funkcji
+let wynikBMI = obliczBMI(masaKg, wzrostM);
+
+// ocena BMI
+function ocenStan(bmi) {
+    if (bmi < 18.5) {
+        return "Niedowaga";
+    } else if (bmi >= 18.5 && bmi <= 24.9) {
+        return "Waga prawidłowa";
+    } else {
+        return "Nadwaga lub otyłość";
+    }
+}
+
+let ocena = ocenStan(wynikBMI);
+
+// Tablice + pętla for
+
+let kategorie = ['Niedowaga', 'Prawidłowa', 'Nadwaga'];
+
+console.log("Dostępne kategorie:");
+for (let i = 0; i < kategorie.length; i++) {
+    console.log("-", kategorie[i]);
+}
+
+// ostateczny komunikat
+
+let imie = prompt("Opcjonalnie wpisz swoje imię:");
+
+let komunikat = `Witaj ${imie || "użytkowniku"}!
+Twoje BMI wynosi: ${wynikBMI.toFixed(2)}
+Ocena stanu: ${ocena}
+Rok obliczeń: ${rokObliczen}`;
+
+alert(komunikat);
+
+
+// Tablice – dodatkowe tematy
+
+let daneHistoryczne = [20.5, 23.1, 25.8, 17.9, 30.0];
+let wynikiNadwaga = daneHistoryczne.filter(el => el >= 25);
+
+console.log("Wyniki kwalifikujące się jako nadwaga/otyłość:", wynikiNadwaga);
+
+// IIFE zakończenie
+
+(function () {
+    const komunikat = "Skrypt zakończył działanie (IIFE)";
+    console.log(komunikat);
+})();
+    </script>
+</body>
+</html>
